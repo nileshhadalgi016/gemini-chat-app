@@ -4,7 +4,7 @@ A powerful, feature-rich chat application built with Streamlit and Google's Gemi
 
 ![Gemini AI Chat](https://img.shields.io/badge/Powered%20by-Gemini%20AI-blue)
 ![Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-red)
-![Python](https://img.shields.io/badge/Python-3.8%2B-green)
+![Python](https://img.shields.io/badge/Python-3.13%2B-green)
 
 ## ✨ Features
 
@@ -16,12 +16,11 @@ A powerful, feature-rich chat application built with Streamlit and Google's Gemi
 
 ### 🤖 Model Selection
 Choose from multiple Gemini models:
-- `gemini-1.5-flash` - Fast and efficient
+- `gemini-2.5-flash` - Latest with improved capabilities (default)
+- `gemini-2.0-flash` - Fast and efficient
+- `gemini-1.5-flash` - Stable and reliable
 - `gemini-1.5-flash-8b` - Lightweight, faster responses
 - `gemini-1.5-pro` - Most capable, best for complex tasks
-- `gemini-1.0-pro` - Previous generation, stable
-- `gemini-2.0-flash-exp` - Experimental, latest features
-- `gemini-2.5-flash` - Latest with improved capabilities
 
 ### ⚙️ Customizable Settings
 - **API Key Management**: Securely store and update your Gemini API key
@@ -127,12 +126,25 @@ The application will open in your default web browser at `http://localhost:8501`
 
 ```
 problem-solving/
-├── main.py              # Main application file
-├── requirements.txt     # Python dependencies
-├── README.md           # This file
-├── .gitignore          # Git ignore rules
-├── chat_settings.json  # Saved settings (auto-generated)
-└── chat_history.json   # Saved chat history (auto-generated)
+├── main.py                      # Application entry point
+├── config.py                    # Configuration constants
+├── requirements.txt             # Python dependencies
+├── README.md                    # This file
+├── .gitignore                   # Git ignore rules
+├── chat_settings.json           # Saved settings (auto-generated)
+├── chat_history.json            # Saved chat history (auto-generated)
+├── utils/
+│   ├── __init__.py
+│   └── storage.py               # File storage utilities
+├── services/
+│   ├── __init__.py
+│   └── gemini_service.py        # Gemini AI service
+└── components/
+    ├── __init__.py
+    ├── sidebar.py               # Sidebar component
+    ├── chat_page.py             # Chat page component
+    ├── settings_page.py         # Settings page component
+    └── history_page.py          # History page component
 ```
 
 ## 🛡️ Security Notes
@@ -149,9 +161,9 @@ problem-solving/
 pip install streamlit
 ```
 
-### "Unable to import 'google.generativeai'" error
+### "Unable to import 'google.genai'" error
 ```bash
-pip install google-generativeai
+pip install google-genai
 ```
 
 ### API Key Issues
